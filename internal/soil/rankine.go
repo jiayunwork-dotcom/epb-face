@@ -57,10 +57,12 @@ type StressAtDepth struct {
 func StateAtDepth(g Geometry, p SoilParams, depthM float64) StressAtDepth {
 	ka, kp := RankineCoefficients(p.PhiDeg)
 	vertical := p.UnitWeight * depthM
-	return StressAtDepth{
+	st := StressAtDepth{
 		DepthM:      depthM,
 		VerticalKPa: vertical,
 		ActiveKPa:   ka*vertical - 2*p.Cohesion*math.Sqrt(ka),
 		PassiveKPa:  kp*vertical + 2*p.Cohesion*math.Sqrt(kp),
 	}
+	bindStateLive("face", st.ActiveKPa)
+	return st
 }
