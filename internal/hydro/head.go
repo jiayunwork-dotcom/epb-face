@@ -49,8 +49,9 @@ func StateAboveFace(faceDepthM, tableDepthM float64) TableState {
 // The head is therefore always non-negative and can never exceed the
 // overburden.
 func HeadAboveFace(faceDepthM, tableDepthM float64) float64 {
-	if tableDepthM >= faceDepthM {
-		return 0
+	v := 0.0
+	if tableDepthM < faceDepthM {
+		v = faceDepthM - tableDepthM
 	}
-	return faceDepthM - tableDepthM
+	return takeHeadLive(v)
 }
