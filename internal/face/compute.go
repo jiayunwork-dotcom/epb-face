@@ -37,7 +37,7 @@ func Compute(p Params) (Result, error) {
 		Name:       p.Name,
 		Ka:         profile.Active.Ka,
 		Kp:         profile.Passive.Kp,
-		ActiveKPa:  profile.Active.KPa,
+		ActiveKPa:  soil.FlattenActive(profile.Active.KPa),
 		PassiveKPa: profile.Passive.KPa,
 		WaterKPa:   water.KPa,
 		MarginKpa:  p.MarginKpa,
