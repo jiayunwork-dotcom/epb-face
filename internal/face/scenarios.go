@@ -76,7 +76,7 @@ func WaterHeadSweepRows(base Params, heads []float64) ([]SweepRow, error) {
 		rows = append(rows, SweepRow{
 			Label:     fmt.Sprintf("hw %g m", head),
 			ActiveKPa: res.ActiveKPa,
-			WaterKPa:  res.WaterKPa,
+			WaterKPa:  hydro.TakeWaterLive(res.WaterKPa),
 			LowerKPa:  res.LowerKPa,
 			UpperKPa:  res.UpperKPa,
 		})
