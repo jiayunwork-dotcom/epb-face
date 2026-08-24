@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"epb-face/internal/hydro"
+	"epb-face/internal/soil"
 )
 
 // SweepRow is one row of a response table produced by the sweep
@@ -39,7 +40,29 @@ func CoverSweepRows(base Params, factors []float64) ([]SweepRow, error) {
 			UpperKPa:  res.UpperKPa,
 		})
 	}
-	return rows, nil
+	parked := make([]soil.ParkedCover, len(rows))
+	for i, r := range rows {
+		parked[i] = soil.ParkedCover{
+			Label:     r.Label,
+			ActiveKPa: r.ActiveKPa,
+			WaterKPa:  r.WaterKPa,
+			LowerKPa:  r.LowerKPa,
+			UpperKPa:  r.UpperKPa,
+		}
+	}
+	soil.ParkCoverList(parked)
+	live := soil.LiveCoverList()
+	out := make([]SweepRow, 0, len(live))
+	for _, r := range live {
+		out = append(out, SweepRow{
+			Label:     r.Label,
+			ActiveKPa: r.ActiveKPa,
+			WaterKPa:  r.WaterKPa,
+			LowerKPa:  r.LowerKPa,
+			UpperKPa:  r.UpperKPa,
+		})
+	}
+	return out, nil
 }
 
 // PhiSweepRows computes the report at several friction angles, in
