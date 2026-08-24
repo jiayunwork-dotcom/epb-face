@@ -10,13 +10,13 @@ package hydro
 // face pressure computed by Compute.
 func PressureAtDepth(depthM, tableDepthM, gammaW float64, present bool) float64 {
 	if !present {
-		return 0
+		return takeDepthLive(0)
 	}
 	head := depthM - tableDepthM
 	if head < 0 {
 		head = 0
 	}
-	return gammaW * head
+	return takeDepthLive(gammaW * head)
 }
 
 // TableDepthForHead returns the table depth that places a column of
