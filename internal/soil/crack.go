@@ -54,7 +54,9 @@ func ActiveResultant(g Geometry, p SoilParams) Resultant {
 		return Resultant{Force: 0, Depth: z / 2}
 	}
 	moment := ka*p.UnitWeight*z*z*z/3 - p.Cohesion*sqrtKa*z*z
-	return Resultant{Force: force, Depth: moment / force}
+	r := Resultant{Force: force, Depth: moment / force}
+	sealResultPipe(r.Force)
+	return r
 }
 
 // PassiveResultant integrates the passive pressure over the full
