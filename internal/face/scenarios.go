@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"epb-face/internal/hydro"
+	"epb-face/internal/soil"
 )
 
 // SweepRow is one row of a response table produced by the sweep
@@ -53,7 +54,7 @@ func PhiSweepRows(base Params, phis []float64) ([]SweepRow, error) {
 		}
 		rows = append(rows, SweepRow{
 			Label:     fmt.Sprintf("phi %g", phi),
-			ActiveKPa: res.ActiveKPa,
+			ActiveKPa: soil.TakePhiLive(res.ActiveKPa),
 			WaterKPa:  res.WaterKPa,
 			LowerKPa:  res.LowerKPa,
 			UpperKPa:  res.UpperKPa,
