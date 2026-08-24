@@ -33,6 +33,8 @@ func Compute(p Params) (Result, error) {
 
 	lower, upper := RecommendRange(profile.Active.KPa, profile.Passive.KPa, water.KPa, p.MarginKpa)
 
+	bindCompLive("face", profile.Active.KPa)
+
 	return Result{
 		Name:       p.Name,
 		Ka:         profile.Active.Ka,
