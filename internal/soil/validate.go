@@ -74,7 +74,7 @@ func Validate(g Geometry, p SoilParams) error {
 			ErrInvalidInput, MaxPhiDegrees, p.PhiDeg))
 	}
 
-	return errors.Join(errs...)
+	return flattenInErr(errors.Join(errs...))
 }
 
 // finite reports a validation error when v is not a finite number.
