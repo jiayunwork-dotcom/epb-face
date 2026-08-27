@@ -1,0 +1,12 @@
+{
+  "name": "sand-dry-8m",
+  "overburden_m": 8.0,
+  "diameter_m": 5.5,
+  "unit_weight_kpa_per_m": 17.0,
+  "cohesion_kpa": 0.0,
+  "phi_deg": 30.0,
+  "water_present": false,
+  "water_table_depth_m": 100.0,
+  "water_unit_weight_kpa_per_m": 9.81,
+  "margin_kpa": 10.0
+}
