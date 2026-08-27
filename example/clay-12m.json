@@ -1,0 +1,12 @@
+{
+  "name": "clay-12m",
+  "overburden_m": 12.0,
+  "diameter_m": 6.2,
+  "unit_weight_kpa_per_m": 18.5,
+  "cohesion_kpa": 20.0,
+  "phi_deg": 20.0,
+  "water_present": true,
+  "water_table_depth_m": 9.0,
+  "water_unit_weight_kpa_per_m": 9.81,
+  "margin_kpa": 20.0
+}
